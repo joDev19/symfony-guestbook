@@ -11,8 +11,8 @@
 			{{ comments|length }}
 			comments.</div>
 		{% for comment in comments %}
-			{% if comment.photoFilename %}
-				<img src="{{ asset('uploads/photo/' ~ comment.photoFilename) }}" alt="comment's image" style="max-width: 200px">
+			{% if comment.photoFilename != null %}
+				<img src="{{ asset('uploads/photos/' ~ comment.photoFilename) }}" alt="comment's image" style="max-width: 200px">
 			{% endif %}
 			<h4>{{ comment.author }}</h4>
 			<small>
@@ -31,4 +31,5 @@
 	{% else %}
 		<div>No comments have been posted yet for this conference.</div>
 	{% endif %}
-{% endblock %}
+	<h2>Add your own feedback</h2>
+	{{ form(comment_form) }}{% endblock %}
